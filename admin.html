@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — SONDEEEL</title>
+<style>
+:root{--bg:#0b0b0a;--fg:#efe7d6;--mut:#8a8374;--line:#2a2823;--fire:#ff8a2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;padding:24px;max-width:1100px;margin-inline:auto}
+h1{letter-spacing:.3em;font-weight:400;font-size:18px;margin:0 0 20px}h2{font-size:12px;letter-spacing:.25em;color:var(--mut);font-weight:400;margin:36px 0 12px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid var(--line);border-radius:14px;padding:14px 20px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:12px}
+.order{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:grid;gap:6px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ref{letter-spacing:.15em}.mut{color:var(--mut)}
+select,input,button{background:#151512;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--fire)}
+a{color:var(--fire)}
+.pill{border-radius:99px;padding:2px 10px;font-size:12px;border:1px solid var(--line)}
+.paid,.delivered{color:#7ddc8a}.pending_payment,.cod_pending{color:var(--fire)}.cancelled{color:#e26d6d}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:400;font-size:12px}
+td input{width:70px}.low{color:var(--fire)}
+.top select{max-width:100%}.order{overflow-wrap:anywhere}
+@media(max-width:600px){body{padding:14px}.stat{flex:1 1 40%;padding:12px 14px}.stat b{font-size:20px}table{display:block;overflow-x:auto;white-space:nowrap}td input{width:60px}select,input,button{min-height:40px;font-size:16px}}
+</style>
+</head>
+<body>
+<h1>SONDEEEL · ADMIN</h1>
+<div class="stats" id="stats"></div>
+<h2>COMMANDES</h2><div id="orders">Chargement…</div>
+<h2>STOCK</h2><table id="stock"></table>
+<script>
+var L={pending_payment:"En attente de paiement",paid:"Payée",cod_pending:"À payer à la livraison",preparing:"En préparation",shipped:"Expédiée",delivered:"Livrée",cancelled:"Annulée"};
+var f=function(n){return n.toLocaleString("fr-FR")};
+function h(t,a,k){var e=document.createElement(t);Object.keys(a||{}).forEach(function(x){e[x]=a[x]});[].concat(k||[]).forEach(function(c){e.append(c)});return e}
+function api(u,m,b){return fetch(u,{method:m||"GET",headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()})}
+function load(){api("/api/admin/data").then(function(d){
+ var ok=d.orders.filter(function(o){return["paid","preparing","shipped","delivered"].indexOf(o.status)>-1}),
+     todo=d.orders.filter(function(o){return["paid","cod_pending","preparing"].indexOf(o.status)>-1});
+ var S=document.getElementById("stats");S.innerHTML="";
+ [[f(ok.reduce(function(a,o){return a+o.total},0))+" F","Encaissé (payé en ligne)"],[todo.length,"À préparer / livrer"],[d.orders.length,"Commandes"]].forEach(function(x){S.append(h("div",{className:"stat"},[h("b",{textContent:x[0]}),h("span",{textContent:x[1]})]))});
+ var O=document.getElementById("orders");O.innerHTML="";
+ if(!d.orders.length)O.textContent="Aucune commande pour l'instant.";
+ d.orders.forEach(function(o){
+  var sel=h("select",{},Object.keys(L).filter(function(k){return k!=="pending_payment"||o.status===k}).map(function(k){return h("option",{value:k,textContent:L[k],selected:k===o.status})}));
+  sel.onchange=function(){if(sel.value==="cancelled"&&!confirm("Annuler et remettre les articles en stock ?")){sel.value=o.status;return}api("/api/admin/orders/"+o.ref,"PATCH",{status:sel.value}).then(load)};
+  var tel=o.phone.replace(/^\+?221/,"");
+  O.append(h("div",{className:"order"},[
+   h("div",{className:"top"},[h("span",{className:"ref",textContent:o.ref}),h("span",{className:"pill "+o.status,textContent:L[o.status]}),h("span",{className:"mut",textContent:new Date(o.created).toLocaleString("fr-FR")}),sel]),
+   h("div",{textContent:o.items.map(function(i){return i.q+"× "+i.n+" ("+i.s+")"}).join("  ·  ")}),
+   h("div",{},[document.createTextNode(o.name+" — "),h("a",{href:"https://wa.me/221"+tel,target:"_blank",rel:"noopener",textContent:o.phone}),document.createTextNode(" — "+(o.city==="dakar"?"Dakar":"Régions")+" — "+o.address)]),
+   h("div",{className:"mut",textContent:f(o.subtotal)+" F + livraison "+f(o.shipping)+" F = "+f(o.total)+" F  ·  "+(o.method==="cod"?"paiement à la livraison":"paiement en ligne")})]));
+ });
+ var T=document.getElementById("stock");T.innerHTML="";
+ T.append(h("tr",{},["Produit","Taille","Quantité",""].map(function(x){return h("th",{textContent:x})})));
+ d.stock.forEach(function(s){
+  var inp=h("input",{type:"number",min:0,value:s.qty}),b=h("button",{textContent:"Enregistrer"});
+  b.onclick=function(){api("/api/admin/stock","PUT",{pid:s.pid,size:s.size,qty:inp.value}).then(function(){b.textContent="✓";setTimeout(load,500)})};
+  T.append(h("tr",{},[h("td",{textContent:s.n+(s.color?" — "+s.color:"")}),h("td",{textContent:s.size}),h("td",{className:s.qty<=3?"low":""},[inp]),h("td",{},[b])]));
+ });
+})}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>

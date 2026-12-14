@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci — SONDEEEL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>main{min-height:100vh;display:grid;place-content:center;text-align:center;padding:30px;gap:14px}main h1{font-size:clamp(40px,8vw,90px);margin:0}main p{color:var(--mut);margin:0}.candle{height:24vh;margin:0 auto 10px}</style>
+</head>
+<body>
+<main>
+  <div class="candle"><img class="flame" src="images/candle-flame.png" alt=""><img class="cbody" src="images/candle-body.png" alt=""></div>
+  <h1 class="serif" id="h">Un instant…</h1>
+  <p id="p">Nous vérifions votre commande.</p>
+  <p id="r" style="letter-spacing:.25em;font-size:12px"></p>
+  <div><a class="btn" href="/">Retour à la boutique</a></div>
+</main>
+<script>
+var ref=new URLSearchParams(location.search).get("ref"),n=0,$=function(s){return document.querySelector(s)};
+var T={
+ paid:["Merci.","Paiement reçu. Nous préparons votre commande et vous contactons pour la livraison."],
+ cod_pending:["Commande reçue.","Vous paierez à la livraison. Nous vous appelons pour confirmer."],
+ preparing:["En préparation.","Votre commande est en cours de préparation."],
+ shipped:["En route.","Votre commande est partie."],
+ delivered:["Livrée.","Merci de porter la lumière Sondeeel."],
+ cancelled:["Commande annulée.","Le paiement n'a pas abouti ou la commande a été annulée. Vous pouvez recommencer."],
+ pending_payment:["Paiement en cours…","Nous attendons la confirmation de Wave / Orange Money. Cette page se met à jour toute seule."]
+};
+function go(){
+ if(!ref){$("#h").textContent="Commande introuvable.";$("#p").textContent="";return}
+ fetch("/api/orders/"+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(o){
+  var t=T[o.status]||T.pending_payment;$("#h").textContent=t[0];$("#p").textContent=t[1];$("#r").textContent="RÉF. "+o.ref;
+  if(o.status==="pending_payment"&&n++<40)setTimeout(go,3000);
+ }).catch(function(){$("#h").textContent="Serveur injoignable.";$("#p").textContent="Gardez votre référence : "+ref});
+}
+go();
+</script>
+</body>
+</html>
