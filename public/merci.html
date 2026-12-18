@@ -3,36 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a0f1b">
 <title>Merci — SONDEEEL</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<style>main{min-height:100vh;display:grid;place-content:center;text-align:center;padding:30px;gap:14px}main h1{font-size:clamp(40px,8vw,90px);margin:0}main p{color:var(--mut);margin:0}.candle{height:24vh;margin:0 auto 10px}</style>
+<style>
+body{--bg:#4a0f1b;--fg:#f2e9d8;--mut:rgba(242,233,216,.66);--line:rgba(242,233,216,.18);--fire:#f2e9d8;background:#4a0f1b;color:#f2e9d8}
+main{min-height:100vh;display:grid;place-content:center;text-align:center;padding:30px;gap:14px;justify-items:center}
+main h1{font-size:clamp(40px,8vw,90px);margin:0}main p{color:var(--mut);margin:0;max-width:520px}.candle{height:24vh;margin:0 auto 10px}
+#pi{display:none;border:1px solid var(--line);border-radius:18px;padding:18px 22px;max-width:520px;background:rgba(242,233,216,.06);text-align:left;color:var(--fg)}
+#pi b{font-size:22px;letter-spacing:.06em}#pi p{color:var(--fg);margin:6px 0}
+#pi small{display:block;margin-top:8px;color:var(--mut)}
+#pw{display:none;margin-top:6px}
+</style>
 </head>
 <body>
 <main>
   <div class="candle"><img class="flame" src="images/candle-flame.png" alt=""><img class="cbody" src="images/candle-body.png" alt=""></div>
   <h1 class="serif" id="h">Un instant…</h1>
   <p id="p">Nous vérifions votre commande.</p>
+  <div id="pi"></div>
   <p id="r" style="letter-spacing:.25em;font-size:12px"></p>
-  <div><a class="btn" href="/">Retour à la boutique</a></div>
+  <div><a class="btn" id="pw" href="#" target="_blank" rel="noopener">Envoyer la capture sur WhatsApp</a> <a class="btn" href="/">Retour à la boutique</a></div>
 </main>
 <script>
-var ref=new URLSearchParams(location.search).get("ref"),n=0,$=function(s){return document.querySelector(s)};
-var T={
- paid:["Merci.","Paiement reçu. Nous préparons votre commande et vous contactons pour la livraison."],
- cod_pending:["Commande reçue.","Vous paierez à la livraison. Nous vous appelons pour confirmer."],
- preparing:["En préparation.","Votre commande est en cours de préparation."],
- shipped:["En route.","Votre commande est partie."],
- delivered:["Livrée.","Merci de porter la lumière Sondeeel."],
- cancelled:["Commande annulée.","Le paiement n'a pas abouti ou la commande a été annulée. Vous pouvez recommencer."],
- pending_payment:["Paiement en cours…","Nous attendons la confirmation de Wave / Orange Money. Cette page se met à jour toute seule."]
+var ref = new URLSearchParams(location.search).get("ref"), n = 0, $ = function (s) { return document.querySelector(s); };
+var fmt = function (v) { return Number(v).toLocaleString("fr-FR"); };
+var T = {
+  paid: ["Merci.", "Paiement reçu. Nous préparons votre commande et vous contactons pour la livraison."],
+  cod_pending: ["Commande reçue.", "Vous paierez à la livraison. Nous vous appelons pour confirmer."],
+  pending_manual: ["Commande reçue.", "Il ne reste qu'à envoyer le paiement. Votre commande est réservée pour vous."],
+  preparing: ["En préparation.", "Votre commande est en cours de préparation."],
+  shipped: ["En route.", "Votre commande est partie."],
+  delivered: ["Livrée.", "Merci de porter la lumière Sondeeel."],
+  cancelled: ["Commande annulée.", "Le paiement n'a pas abouti ou la commande a été annulée. Vous pouvez recommencer."],
+  pending_payment: ["Paiement en cours…", "Nous attendons la confirmation de Wave / Orange Money. Cette page se met à jour toute seule."]
 };
-function go(){
- if(!ref){$("#h").textContent="Commande introuvable.";$("#p").textContent="";return}
- fetch("/api/orders/"+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(o){
-  var t=T[o.status]||T.pending_payment;$("#h").textContent=t[0];$("#p").textContent=t[1];$("#r").textContent="RÉF. "+o.ref;
-  if(o.status==="pending_payment"&&n++<40)setTimeout(go,3000);
- }).catch(function(){$("#h").textContent="Serveur injoignable.";$("#p").textContent="Gardez votre référence : "+ref});
+function go() {
+  if (!ref) { $("#h").textContent = "Commande introuvable."; $("#p").textContent = ""; return; }
+  fetch("/api/orders/" + encodeURIComponent(ref)).then(function (r) { return r.json(); }).then(function (o) {
+    var t = T[o.status] || T.pending_payment; $("#h").textContent = t[0]; $("#p").textContent = t[1]; $("#r").textContent = "RÉF. " + o.ref;
+    var box = $("#pi");
+    if (o.status === "pending_manual" && o.pay) {
+      box.style.display = "block";
+      box.innerHTML = "";
+      var a = document.createElement("p"); a.textContent = "Envoyez " + fmt(o.total) + " FCFA par " + o.pay.label + " au :"; box.append(a);
+      var b = document.createElement("b"); b.textContent = o.pay.number; box.append(b);
+      var c = document.createElement("p"); c.textContent = "Mettez la référence " + o.ref + " en message du transfert."; box.append(c);
+      if (o.pay.note) { var d = document.createElement("small"); d.textContent = o.pay.note; box.append(d); }
+      var w = $("#pw"); w.style.display = "inline-block";
+      w.href = "https://wa.me/" + o.whatsapp + "?text=" + encodeURIComponent("Bonjour Sondeeel, voici la preuve de mon paiement " + o.pay.label + " (" + fmt(o.total) + " F) pour la commande " + o.ref + ".");
+    } else { box.style.display = "none"; $("#pw").style.display = "none"; }
+    if (o.status === "pending_payment" && n++ < 40) setTimeout(go, 3000);
+    else if (o.status === "pending_manual" && n++ < 120) setTimeout(go, 10000);
+  }).catch(function () { $("#h").textContent = "Serveur injoignable."; $("#p").textContent = "Gardez votre référence : " + ref; });
 }
 go();
 </script>

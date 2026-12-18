@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0f1b">
 <title>SONDEEEL — Streetwear, Dakar</title>
 <meta name="description" content="Sondeeel : streetwear minimal né à Dakar. T-shirts, hoodies, casquettes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap">
@@ -23,12 +24,12 @@
 <!-- Accueil -->
 <header class="hero" id="top">
   <div class="tag l">Streetwear<br>Dakar — SN</div>
-  <div class="tag r">Collection 01<br>Édition limitée</div>
+  <div class="tag r" id="tagr">Collection 01<br>Édition limitée</div>
   <div class="candle" role="img" aria-label="Bougie Sondeeel">
     <img class="flame" src="images/candle-flame.png" alt="">
     <img class="cbody" src="images/candle-body.png" alt="">
   </div>
-  <a class="cue" href="#collection" aria-label="Faire défiler vers la collection"><span>Faites défiler</span><i></i></a>
+  <div class="scroll">SCROLL ↓</div>
   <div class="big serif" id="big"></div>
 </header>
 
@@ -36,14 +37,8 @@
 
 <!-- Catalogue -->
 <section id="collection">
-  <div class="head rev"><h2 class="serif">La <i>collection</i></h2><p>Coupes oversize, noir profond, broderie bougie. Produites en série limitée à Dakar.</p></div>
-  <div class="filters rev" id="filters">
-    <button data-cat="all" class="on">Tout</button>
-    <button data-cat="ensembles">Ensembles</button>
-    <button data-cat="tshirts">T-shirts</button>
-    <button data-cat="pulls">Pulls</button>
-    <button data-cat="casquettes">Casquettes</button>
-  </div>
+  <div class="head rev"><h2 class="serif">La <i>collection</i></h2><p id="coltext">Coupes oversize, noir profond, broderie bougie. Produites en série limitée à Dakar.</p></div>
+  <div class="filters rev" id="filters"></div>
   <div class="grid rev" id="grid"></div>
 </section>
 
@@ -54,15 +49,10 @@
 
 <!-- Le détail -->
 <section class="detail">
-  <div class="mosaic rev">
-    <img src="images/lookbook.jpg" alt="Haut en maille avec la bougie Sondeeel, porté" loading="lazy" style="object-position:50% 40%">
-    <img src="images/detail-broderie.jpg" alt="Bougie brodée en noir sur t-shirt sable" loading="lazy" style="object-position:50% 52%">
-    <img src="images/detail-etiquette.jpg" alt="Étiquette tissée SONDEEEL" loading="lazy" style="object-position:50% 55%">
-    <img src="images/detail-couture.jpg" alt="Détail de la couture de l’ourlet" loading="lazy" style="object-position:50% 78%">
-  </div>
+  <img class="rev" src="images/lookbook.jpg" alt="Pièce Sondeeel portée, détail de la bougie brodée" loading="lazy">
   <div class="rev">
     <h2 class="serif">Le <i>détail</i></h2>
-    <p>Une seule signature : la bougie. Brodée avec soin sur chaque pièce, du t-shirt à la casquette, avec une étiquette tissée SONDEEEL et des coutures soignées. Discrète à première vue, impossible à oublier ensuite.</p>
+    <p>Une seule signature : la bougie. Brodée ou imprimée avec soin sur chaque pièce, du t-shirt à la casquette. Discrète à première vue, impossible à oublier ensuite.</p>
   </div>
 </section>
 
@@ -71,17 +61,14 @@
   <small style="letter-spacing:.3em;color:var(--mut);font-size:11px">PROCHAIN DROP</small>
   <h2 class="serif">Drop <i>01</i></h2>
   <div class="cd serif" id="cd"></div>
-  <a class="btn" href="https://wa.me/221768812807?text=Je%20veux%20%C3%AAtre%20pr%C3%A9venu%20du%20drop%20Sondeeel" target="_blank" rel="noopener">Être prévenu sur WhatsApp</a>
+  <a class="btn" id="wa-drop" href="#" target="_blank" rel="noopener">Être prévenu sur WhatsApp</a>
 </div>
 
 <!-- Contact -->
 <section id="contact" style="text-align:center;padding-bottom:0">
   <h2 class="serif rev" style="font-size:clamp(40px,8vw,110px);margin:0">Parlons.</h2>
   <p style="color:var(--mut)">Commandes, tailles, collaborations.</p>
-  <div class="nums">
-    <a class="num" href="https://wa.me/221768812807" target="_blank" rel="noopener"><small>Numéro principal</small><b>+221 76 881 28 07</b><span>WhatsApp</span></a>
-    <a class="num" href="https://wa.me/221784261794" target="_blank" rel="noopener"><small>Second numéro</small><b>+221 78 426 17 94</b><span>WhatsApp</span></a>
-  </div>
+  <a class="btn" id="wa-contact" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </section>
 
 <footer><span>© SONDEEEL 2026</span><span>INSTAGRAM · TIKTOK</span><span>DAKAR • SENEGAL</span></footer>
@@ -97,18 +84,14 @@
     <input type="tel" name="tel" placeholder="Téléphone (ex : 77 000 00 00)" autocomplete="tel" inputmode="tel" required>
     <select name="ville"><option value="dakar">Dakar et banlieue</option><option value="regions">Autres régions</option></select>
     <input type="text" name="adresse" placeholder="Quartier / adresse de livraison" autocomplete="street-address" required>
-    <div class="pay">
-      <label><input type="radio" name="method" value="online" checked> Wave · Orange Money · Carte</label>
-      <label id="codlabel"><input type="radio" name="method" value="cod"> Payer à la livraison (Dakar)</label>
-    </div>
+    <div class="pay" id="pay"></div>
     <div class="sum" id="sum"></div>
     <button class="btn" id="go" type="submit">Payer</button>
     <p id="msg" role="alert"></p>
   </form>
-  <a class="alt" id="wa" href="#" target="_blank" rel="noopener">Ou commander par WhatsApp · +221 76 881 28 07</a>
+  <a class="alt" id="wa" href="#" target="_blank" rel="noopener">Ou commander par WhatsApp</a>
 </aside>
 
-<script src="js/catalogue.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

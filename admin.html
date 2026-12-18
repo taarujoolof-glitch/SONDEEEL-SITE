@@ -6,60 +6,385 @@
 <meta name="robots" content="noindex">
 <title>Admin — SONDEEEL</title>
 <style>
-:root{--bg:#0b0b0a;--fg:#efe7d6;--mut:#8a8374;--line:#2a2823;--fire:#ff8a2b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;padding:24px;max-width:1100px;margin-inline:auto}
-h1{letter-spacing:.3em;font-weight:400;font-size:18px;margin:0 0 20px}h2{font-size:12px;letter-spacing:.25em;color:var(--mut);font-weight:400;margin:36px 0 12px}
-.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid var(--line);border-radius:14px;padding:14px 20px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:12px}
-.order{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:grid;gap:6px}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.ref{letter-spacing:.15em}.mut{color:var(--mut)}
-select,input,button{background:#151512;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
-button{cursor:pointer}button:hover{border-color:var(--fire)}
-a{color:var(--fire)}
-.pill{border-radius:99px;padding:2px 10px;font-size:12px;border:1px solid var(--line)}
-.paid,.delivered{color:#7ddc8a}.pending_payment,.cod_pending{color:var(--fire)}.cancelled{color:#e26d6d}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:400;font-size:12px}
-td input{width:70px}.low{color:var(--fire)}
-.top select{max-width:100%}.order{overflow-wrap:anywhere}
-@media(max-width:600px){body{padding:14px}.stat{flex:1 1 40%;padding:12px 14px}.stat b{font-size:20px}table{display:block;overflow-x:auto;white-space:nowrap}td input{width:60px}select,input,button{min-height:40px;font-size:16px}}
+:root{--bg:#f2e9d8;--card:#faf5ea;--fg:#3a0e17;--mut:#7a5b55;--line:rgba(107,22,38,.18);--bd:#6b1626;--bd2:#8a2236;--ok:#2f6b3c;--warn:#b4691f;--bad:#a12626;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:0 16px 80px;max-width:1000px;margin-inline:auto}
+header{padding:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{letter-spacing:.3em;font-weight:500;font-size:17px;margin:0;color:var(--bd)}
+h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0}
+h3{margin:0;font-size:16px}
+a{color:var(--bd)}
+.mut{color:var(--mut)}small{color:var(--mut);font-size:12.5px}
+#tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:8px 0 12px;overflow-x:auto;border-bottom:1px solid var(--line)}
+#tabs button{flex:1 0 auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;position:relative;white-space:nowrap}
+#tabs button.on{background:var(--bd);border-color:var(--bd);color:#fff}
+#tabs em{font-style:normal;background:var(--warn);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:7px}
+#main{padding-top:18px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:24px;line-height:1.2}.stat span{color:var(--mut);font-size:12.5px}
+.stat.hot{border-color:var(--warn);background:#fbf0de}
+input,select,textarea,button{font:inherit;color:var(--fg)}
+input,select,textarea{background:#fff9ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(107,22,38,.35);border-color:var(--bd)}
+textarea{resize:vertical}
+input[type=checkbox]{width:auto;accent-color:var(--bd);transform:scale(1.25)}
+.btn{background:var(--bd);color:#fff;border:1px solid var(--bd);border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;width:auto}
+.btn:hover{background:var(--bd2)}
+.btn.ghost{background:none;color:var(--bd)}.btn.ghost:hover{background:rgba(107,22,38,.07)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.danger{background:none;color:var(--bad);border-color:rgba(161,38,38,.4)}
+.btn.sm{padding:5px 11px;font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 13px;cursor:pointer;font-size:13px;color:var(--mut)}
+.chips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.pill.paid,.pill.delivered,.pill.yes{color:var(--ok);border-color:rgba(47,107,60,.4);background:rgba(47,107,60,.08)}
+.pill.pending_payment,.pill.pending_manual,.pill.cod_pending,.pill.no{color:var(--warn);border-color:rgba(180,105,31,.45);background:rgba(180,105,31,.08)}
+.pill.preparing,.pill.shipped{color:var(--bd);border-color:rgba(107,22,38,.35);background:rgba(107,22,38,.06)}
+.pill.cancelled{color:var(--bad);border-color:rgba(161,38,38,.4);background:rgba(161,38,38,.07)}
+.order{display:grid;gap:9px;overflow-wrap:anywhere}
+.order .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref{font-weight:700;letter-spacing:.12em}
+.items{background:rgba(107,22,38,.05);border-radius:10px;padding:8px 12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts select{width:auto;max-width:100%}
+.prod{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+.prod img{width:84px;height:104px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#e8dcc4}
+.prod.off{opacity:.6}
+.stk{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stk label{display:grid;gap:2px;font-size:12px;color:var(--mut);text-align:center}
+.stk input{width:62px;padding:6px 6px;text-align:center}
+.stk input.low{border-color:var(--warn);background:#fbf0de}
+.fld{display:grid;gap:5px;margin-bottom:12px}.fld>span{font-weight:600;font-size:13.5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sw{display:flex;gap:12px;align-items:center;cursor:pointer;padding:4px 0}.sw b{font-weight:600}
+.method{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fffbf2}
+.method .fld{margin:10px 0 0}
+.note{background:rgba(180,105,31,.1);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.ok-note{background:rgba(47,107,60,.1)}
+.sizes .r{display:grid;grid-template-columns:1fr 90px 40px;gap:8px;margin-bottom:8px}
+.sticky-save{position:sticky;bottom:14px;display:flex;justify-content:flex-end}
+.sticky-save .btn{box-shadow:0 8px 24px rgba(58,14,23,.3);padding:12px 24px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--fg);width:min(580px,calc(100% - 20px));max-height:92vh;padding:20px;overflow:auto}
+dialog::backdrop{background:rgba(58,14,23,.5)}
+.err{color:var(--bad);min-height:20px;font-size:14px;margin:6px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--fg);color:var(--bg);padding:11px 20px;border-radius:99px;transition:.3s;z-index:50;pointer-events:none;max-width:92%}
+#toast.on{opacity:1;transform:translateX(-50%)}#toast.bad{background:var(--bad);color:#fff}
+@media(max-width:600px){body{padding-inline:12px}.row2{grid-template-columns:1fr}input,select,textarea{font-size:16px}.prod{grid-template-columns:70px 1fr}.prod img{width:70px;height:88px}}
 </style>
 </head>
 <body>
-<h1>SONDEEEL · ADMIN</h1>
-<div class="stats" id="stats"></div>
-<h2>COMMANDES</h2><div id="orders">Chargement…</div>
-<h2>STOCK</h2><table id="stock"></table>
+<header><h1>SONDEEEL · ADMIN</h1><a href="/" target="_blank" rel="noopener">Voir le site ↗</a></header>
+<nav id="tabs"></nav>
+<main id="main">Chargement…</main>
+<div id="toast"></div>
+
 <script>
-var L={pending_payment:"En attente de paiement",paid:"Payée",cod_pending:"À payer à la livraison",preparing:"En préparation",shipped:"Expédiée",delivered:"Livrée",cancelled:"Annulée"};
-var f=function(n){return n.toLocaleString("fr-FR")};
-function h(t,a,k){var e=document.createElement(t);Object.keys(a||{}).forEach(function(x){e[x]=a[x]});[].concat(k||[]).forEach(function(c){e.append(c)});return e}
-function api(u,m,b){return fetch(u,{method:m||"GET",headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()})}
-function load(){api("/api/admin/data").then(function(d){
- var ok=d.orders.filter(function(o){return["paid","preparing","shipped","delivered"].indexOf(o.status)>-1}),
-     todo=d.orders.filter(function(o){return["paid","cod_pending","preparing"].indexOf(o.status)>-1});
- var S=document.getElementById("stats");S.innerHTML="";
- [[f(ok.reduce(function(a,o){return a+o.total},0))+" F","Encaissé (payé en ligne)"],[todo.length,"À préparer / livrer"],[d.orders.length,"Commandes"]].forEach(function(x){S.append(h("div",{className:"stat"},[h("b",{textContent:x[0]}),h("span",{textContent:x[1]})]))});
- var O=document.getElementById("orders");O.innerHTML="";
- if(!d.orders.length)O.textContent="Aucune commande pour l'instant.";
- d.orders.forEach(function(o){
-  var sel=h("select",{},Object.keys(L).filter(function(k){return k!=="pending_payment"||o.status===k}).map(function(k){return h("option",{value:k,textContent:L[k],selected:k===o.status})}));
-  sel.onchange=function(){if(sel.value==="cancelled"&&!confirm("Annuler et remettre les articles en stock ?")){sel.value=o.status;return}api("/api/admin/orders/"+o.ref,"PATCH",{status:sel.value}).then(load)};
-  var tel=o.phone.replace(/^\+?221/,"");
-  O.append(h("div",{className:"order"},[
-   h("div",{className:"top"},[h("span",{className:"ref",textContent:o.ref}),h("span",{className:"pill "+o.status,textContent:L[o.status]}),h("span",{className:"mut",textContent:new Date(o.created).toLocaleString("fr-FR")}),sel]),
-   h("div",{textContent:o.items.map(function(i){return i.q+"× "+i.n+" ("+i.s+")"}).join("  ·  ")}),
-   h("div",{},[document.createTextNode(o.name+" — "),h("a",{href:"https://wa.me/221"+tel,target:"_blank",rel:"noopener",textContent:o.phone}),document.createTextNode(" — "+(o.city==="dakar"?"Dakar":"Régions")+" — "+o.address)]),
-   h("div",{className:"mut",textContent:f(o.subtotal)+" F + livraison "+f(o.shipping)+" F = "+f(o.total)+" F  ·  "+(o.method==="cod"?"paiement à la livraison":"paiement en ligne")})]));
- });
- var T=document.getElementById("stock");T.innerHTML="";
- T.append(h("tr",{},["Produit","Taille","Quantité",""].map(function(x){return h("th",{textContent:x})})));
- d.stock.forEach(function(s){
-  var inp=h("input",{type:"number",min:0,value:s.qty}),b=h("button",{textContent:"Enregistrer"});
-  b.onclick=function(){api("/api/admin/stock","PUT",{pid:s.pid,size:s.size,qty:inp.value}).then(function(){b.textContent="✓";setTimeout(load,500)})};
-  T.append(h("tr",{},[h("td",{textContent:s.n+(s.color?" — "+s.color:"")}),h("td",{textContent:s.size}),h("td",{className:s.qty<=3?"low":""},[inp]),h("td",{},[b])]));
- });
-})}
-load();setInterval(load,60000);
+var L = { pending_payment: "Attente paiement en ligne", pending_manual: "Paiement à vérifier", cod_pending: "À payer à la livraison", paid: "Payée", preparing: "En préparation", shipped: "Expédiée", delivered: "Livrée", cancelled: "Annulée" };
+var M = { online: "En ligne (PayDunya)", wave: "Wave", om: "Orange Money", cod: "À la livraison" };
+var NEXT = { pending_manual: null, paid: "preparing", cod_pending: "preparing", preparing: "shipped", shipped: "delivered" };
+var $ = function (s) { return document.querySelector(s); };
+var f = function (n) { return Number(n).toLocaleString("fr-FR"); };
+var D = null, tab = (location.hash || "#home").slice(1), ofilter = "all", oq = "";
+
+function h(t, a, k) {
+  var e = document.createElement(t); a = a || {};
+  Object.keys(a).forEach(function (x) {
+    if (x === "list" || x === "for" || x.indexOf("data-") === 0) e.setAttribute(x, a[x]); else e[x] = a[x];
+  });
+  [].concat(k == null ? [] : k).forEach(function (c) { if (c != null && c !== false) e.append(c); });
+  return e;
+}
+async function api(u, m, b) {
+  var r = await fetch(u, { method: m || "GET", headers: { "Content-Type": "application/json" }, body: b ? JSON.stringify(b) : undefined });
+  var d = await r.json().catch(function () { return {}; });
+  if (!r.ok) throw new Error(d.error || "Erreur " + r.status);
+  return d;
+}
+var tt;
+function toast(t, bad) { var e = $("#toast"); e.textContent = t; e.className = "on" + (bad ? " bad" : ""); clearTimeout(tt); tt = setTimeout(function () { e.className = ""; }, 2600); }
+function imgUrl(i) { return /^uploads\//.test(i) ? "/" + i : "/images/" + i; }
+function wa(phone, text) { return "https://wa.me/221" + phone.replace(/\D/g, "").replace(/^221/, "") + "?text=" + encodeURIComponent(text); }
+
+/* ================= Navigation ================= */
+var TABS = [["home", "Accueil"], ["orders", "Commandes"], ["products", "Produits"], ["settings", "Réglages"]];
+function nav() {
+  var n = $("#tabs"); n.innerHTML = "";
+  TABS.forEach(function (t) {
+    var badge = t[0] === "orders" && D ? D.orders.filter(function (o) { return o.status === "pending_manual"; }).length : 0;
+    n.append(h("button", { className: t[0] === tab ? "on" : "", onclick: function () { go(t[0]); } }, [t[1], badge ? h("em", { textContent: badge }) : null]));
+  });
+}
+function go(k, filter) { tab = k; if (filter) ofilter = filter; history.replaceState(null, "", "#" + k); render(); scrollTo(0, 0); }
+async function load() { D = await api("/api/admin/data"); render(); }
+function render() {
+  nav(); var m = $("#main"); m.innerHTML = "";
+  ({ home: vHome, orders: vOrders, products: vProducts, settings: vSettings }[tab] || vHome)(m);
+}
+async function act(ref, b, ok) {
+  try { await api("/api/admin/orders/" + ref, "PATCH", b); if (ok) toast(ok); await load(); } catch (e) { toast(e.message, 1); await load(); }
+}
+
+/* ================= Accueil ================= */
+function vHome(m) {
+  var O = D.orders, live = O.filter(function (o) { return o.status !== "cancelled"; });
+  var cash = live.filter(function (o) { return o.paid_at; }).reduce(function (a, o) { return a + o.total; }, 0);
+  var due = live.filter(function (o) { return !o.paid_at; }).reduce(function (a, o) { return a + o.total; }, 0);
+  var verify = O.filter(function (o) { return o.status === "pending_manual"; });
+  var todo = O.filter(function (o) { return ["paid", "cod_pending", "preparing"].indexOf(o.status) > -1; });
+  var week = live.filter(function (o) { return o.paid_at && o.created > Date.now() - 7 * 864e5; }).reduce(function (a, o) { return a + o.total; }, 0);
+  var S = h("div", { className: "stats" });
+  [[f(cash) + " F", "Encaissé", ""], [f(week) + " F", "Encaissé · 7 derniers jours", ""], [f(due) + " F", "À encaisser", ""], [verify.length, "Paiements à vérifier", verify.length ? "hot" : ""], [todo.length, "À préparer / livrer", todo.length ? "hot" : ""], [live.length, "Commandes (hors annulées)", ""]]
+    .forEach(function (x) { S.append(h("div", { className: "stat " + x[2] }, [h("b", { textContent: x[0] }), h("span", { textContent: x[1] })])); });
+  m.append(S);
+
+  var todos = h("div", { className: "card" }, [h("h2", { textContent: "À faire maintenant" })]), any = 0;
+  if (verify.length) { any = 1; todos.append(h("p", {}, [h("b", { textContent: verify.length + " paiement(s) Wave / Orange Money à vérifier" }), " — vérifie ton téléphone, puis clique « Paiement reçu » sur la commande. ", h("button", { className: "btn sm", textContent: "Voir", onclick: function () { go("orders", "verify"); } })])); }
+  if (todo.length) { any = 1; todos.append(h("p", {}, [h("b", { textContent: todo.length + " commande(s) à préparer ou livrer. " }), h("button", { className: "btn sm", textContent: "Voir", onclick: function () { go("orders", "todo"); } })])); }
+  var low = [];
+  D.products.filter(function (p) { return p.active; }).forEach(function (p) {
+    var l = p.sizes.filter(function (s) { return s.qty <= 3; });
+    if (l.length) low.push(p.n + " : " + l.map(function (s) { return s.size + " (" + s.qty + ")"; }).join(", "));
+  });
+  if (low.length) { any = 1; todos.append(h("p", {}, [h("b", { textContent: "Stock bas : " }), low.join("  ·  "), " ", h("button", { className: "btn sm ghost", textContent: "Gérer", onclick: function () { go("products"); } })])); }
+  if (!any) todos.append(h("p", { className: "mut", textContent: "Rien d'urgent. 🕯️" }));
+  m.append(todos);
+
+  var rec = h("div", { className: "card" }, [h("div", { className: "bar" }, [h("h2", { textContent: "Dernières commandes" }), h("button", { className: "btn sm ghost", textContent: "Toutes", onclick: function () { go("orders", "all"); } })])]);
+  if (!O.length) rec.append(h("p", { className: "mut", textContent: "Aucune commande pour l'instant." }));
+  O.slice(0, 5).forEach(function (o) {
+    rec.append(h("p", { style: "margin:10px 0 0" }, [h("span", { className: "ref", textContent: o.ref }), "  ", o.name, " — ", f(o.total) + " F  ", h("span", { className: "pill " + o.status, textContent: L[o.status] })]));
+  });
+  m.append(rec);
+}
+
+/* ================= Commandes ================= */
+var FLT = {
+  all: function () { return true; },
+  verify: function (o) { return ["pending_manual", "pending_payment"].indexOf(o.status) > -1; },
+  todo: function (o) { return ["paid", "cod_pending", "preparing"].indexOf(o.status) > -1; },
+  shipped: function (o) { return o.status === "shipped"; },
+  delivered: function (o) { return o.status === "delivered"; },
+  cancelled: function (o) { return o.status === "cancelled"; }
+};
+var FL = [["all", "Toutes"], ["verify", "Paiement en attente"], ["todo", "À préparer"], ["shipped", "Expédiées"], ["delivered", "Livrées"], ["cancelled", "Annulées"]];
+
+function vOrders(m) {
+  var bar = h("div", { className: "chips" }), list = h("div", { style: "display:grid;gap:12px" });
+  var q = h("input", { type: "search", placeholder: "Chercher : nom, téléphone, référence…", value: oq, oninput: function () { oq = q.value; draw(); } });
+  function chips() {
+    bar.innerHTML = "";
+    FL.forEach(function (x) {
+      var n = D.orders.filter(FLT[x[0]]).length;
+      bar.append(h("button", { className: ofilter === x[0] ? "on" : "", textContent: x[1] + " (" + n + ")", onclick: function () { ofilter = x[0]; chips(); draw(); } }));
+    });
+  }
+  function draw() {
+    var t = oq.trim().toLowerCase();
+    var arr = D.orders.filter(FLT[ofilter]).filter(function (o) { return !t || (o.ref + " " + o.name + " " + o.phone).toLowerCase().indexOf(t) > -1; });
+    list.innerHTML = "";
+    if (!arr.length) list.append(h("p", { className: "mut", textContent: "Aucune commande ici." }));
+    arr.forEach(function (o) { list.append(orderCard(o)); });
+  }
+  m.append(h("div", { className: "bar" }, [h("h2", { textContent: "Commandes" }), h("a", { href: "/api/admin/orders.csv", textContent: "⬇ Exporter (Excel)" })]), q, bar, list);
+  chips(); draw();
+}
+
+function orderCard(o) {
+  var live = o.status !== "cancelled", nm = o.name.split(" ")[0];
+  var msg = {
+    pending_manual: "Bonjour " + nm + ", c'est Sondeeel. Nous n'avons pas encore reçu votre paiement " + M[o.method] + " de " + f(o.total) + " F pour la commande " + o.ref + ". Pouvez-vous nous envoyer la capture du transfert ?",
+    shipped: "Bonjour " + nm + ", votre commande Sondeeel " + o.ref + " est en route. Merci !",
+    delivered: "Bonjour " + nm + ", merci pour votre commande Sondeeel " + o.ref + " ! N'hésitez pas à nous taguer sur Instagram.",
+  }[o.status] || ("Bonjour " + nm + ", c'est Sondeeel. Votre commande " + o.ref + " (" + f(o.total) + " F) est bien enregistrée. Nous la préparons et revenons vers vous pour la livraison.");
+
+  var sel = h("select", {}, Object.keys(L).filter(function (k) { return k !== "pending_payment" || o.status === k; }).map(function (k) { return h("option", { value: k, textContent: L[k], selected: k === o.status }); }));
+  sel.disabled = o.status === "cancelled";
+  sel.onchange = function () {
+    if (sel.value === "cancelled" && !confirm("Annuler cette commande et remettre les articles en stock ?")) { sel.value = o.status; return; }
+    act(o.ref, { status: sel.value }, "Statut mis à jour");
+  };
+  var note = h("textarea", { rows: 1, placeholder: "Note interne (ex : client rappelé, livraison jeudi…)", value: o.note || "", onchange: function () { act(o.ref, { note: note.value }, "Note enregistrée"); } });
+  var hrs = Math.floor((Date.now() - o.created) / 36e5);
+
+  var acts = h("div", { className: "acts" });
+  if (o.status === "pending_manual") acts.append(h("button", { className: "btn ok", textContent: "✓ Paiement reçu", onclick: function () { act(o.ref, { paid: true }, "Paiement confirmé"); } }));
+  else if (NEXT[o.status]) acts.append(h("button", { className: "btn", textContent: "→ " + L[NEXT[o.status]], onclick: function () { act(o.ref, { status: NEXT[o.status] }, "Statut mis à jour"); } }));
+  if (live && o.status === "cod_pending" || (live && !o.paid_at && ["preparing", "shipped"].indexOf(o.status) > -1)) acts.append(h("button", { className: "btn ghost sm", textContent: "Marquer comme payée", onclick: function () { act(o.ref, { paid: true }, "Marquée payée"); } }));
+  acts.append(sel, h("a", { className: "btn ghost sm", href: wa(o.phone, msg), target: "_blank", rel: "noopener", textContent: "WhatsApp" }),
+    h("a", { className: "btn ghost sm", href: "tel:" + o.phone, textContent: "Appeler" }));
+  if (o.status === "cancelled") acts.append(h("button", { className: "btn danger sm", textContent: "Supprimer", onclick: async function () { if (!confirm("Supprimer définitivement cette commande ?")) return; try { await api("/api/admin/orders/" + o.ref, "DELETE"); toast("Commande supprimée"); load(); } catch (e) { toast(e.message, 1); } } }));
+
+  return h("div", { className: "card order" }, [
+    h("div", { className: "top" }, [h("span", { className: "ref", textContent: o.ref }), h("span", { className: "pill " + o.status, textContent: L[o.status] }),
+      live ? h("span", { className: "pill " + (o.paid_at ? "yes" : "no"), textContent: o.paid_at ? "Payée" : "Non payée" }) : null,
+      h("span", { className: "mut", textContent: M[o.method] || o.method }), h("small", { textContent: new Date(o.created).toLocaleString("fr-FR") + (o.status === "pending_manual" && hrs >= 1 ? " · attend depuis " + hrs + " h" : "") })]),
+    h("div", { className: "items", textContent: o.items.map(function (i) { return i.q + "× " + i.n + " (" + i.s + ")"; }).join("  ·  ") }),
+    h("div", {}, [h("b", { textContent: o.name }), " — " + o.phone + " — " + (o.city === "dakar" ? "Dakar" : "Régions") + " — " + o.address]),
+    h("div", { className: "mut", textContent: f(o.subtotal) + " F + livraison " + (o.shipping ? f(o.shipping) + " F" : "offerte") + " = " }, [h("b", { style: "color:var(--fg)", textContent: f(o.total) + " F" })]),
+    acts, note
+  ]);
+}
+
+/* ================= Produits ================= */
+function vProducts(m) {
+  m.append(h("div", { className: "bar" }, [h("h2", { textContent: "Produits (" + D.products.length + ")" }), h("button", { className: "btn", textContent: "+ Nouveau produit", onclick: function () { editor(null); } })]));
+  if (!D.products.length) m.append(h("p", { className: "mut", textContent: "Aucun produit. Ajoute le premier !" }));
+  D.products.forEach(function (p, i) {
+    var stk = h("div", { className: "stk" }, p.sizes.map(function (s) {
+      var inp = h("input", { type: "number", min: 0, value: s.qty, className: s.qty <= 3 ? "low" : "" });
+      inp.onchange = async function () {
+        try { await api("/api/admin/stock", "PUT", { pid: p.id, size: s.size, qty: inp.value }); inp.className = inp.value <= 3 ? "low" : ""; toast("Stock enregistré : " + p.n + " " + s.size); } catch (e) { toast(e.message, 1); }
+      };
+      return h("label", {}, [s.size, inp]);
+    }));
+    m.append(h("div", { className: "card prod" + (p.active ? "" : " off") }, [
+      h("img", { src: imgUrl(p.img), alt: "", loading: "lazy" }),
+      h("div", {}, [
+        h("div", { className: "bar" }, [h("h3", { textContent: p.n }), h("b", { textContent: f(p.p) + " F" })]),
+        h("small", { textContent: p.c + (p.tag ? " · " + p.tag : "") + (p.active ? "" : " · MASQUÉ sur le site") }),
+        stk,
+        h("div", { className: "acts" }, [
+          h("button", { className: "btn sm", textContent: "Modifier", onclick: function () { editor(p); } }),
+          h("button", { className: "btn sm ghost", textContent: p.active ? "Masquer" : "Afficher", onclick: async function () { await api("/api/admin/products/" + p.id, "PATCH", { active: p.active ? 0 : 1 }); toast(p.active ? "Produit masqué" : "Produit visible"); load(); } }),
+          h("button", { className: "btn sm ghost", textContent: "↑", disabled: i === 0, title: "Monter", onclick: async function () { await api("/api/admin/products/" + p.id + "/move", "POST", { dir: "up" }); load(); } }),
+          h("button", { className: "btn sm ghost", textContent: "↓", disabled: i === D.products.length - 1, title: "Descendre", onclick: async function () { await api("/api/admin/products/" + p.id + "/move", "POST", { dir: "down" }); load(); } }),
+          h("button", { className: "btn sm danger", textContent: "Supprimer", onclick: async function () { if (!confirm("Supprimer « " + p.n + " » définitivement ? (Tu peux plutôt le masquer.)")) return; await api("/api/admin/products/" + p.id, "DELETE"); toast("Produit supprimé"); load(); } })
+        ])
+      ])
+    ]));
+  });
+}
+
+function fld(label, input, hint) { return h("label", { className: "fld" }, [h("span", { textContent: label }), input, hint ? h("small", { textContent: hint }) : null]); }
+
+/* Réduit la photo avant l'envoi (plus rapide, et le site reste léger) */
+function shrink(file, max) {
+  return new Promise(function (ok, ko) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      var x = c.getContext("2d"); x.fillStyle = "#f2e9d8"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .86));
+    };
+    img.onerror = function () { ko(new Error("Impossible de lire cette image.")); };
+    img.src = url;
+  });
+}
+
+function editor(p) {
+  var isNew = !p;
+  var v = p ? JSON.parse(JSON.stringify(p)) : { n: "", p: "", c: "", tag: "", img: "", pos: "50% 40%", active: 1, sizes: [{ size: "S", qty: 10 }, { size: "M", qty: 10 }, { size: "L", qty: 10 }, { size: "XL", qty: 10 }] };
+  var dlg = h("dialog"), err = h("div", { className: "err" });
+  var cats = []; D.products.forEach(function (x) { if (cats.indexOf(x.c) < 0) cats.push(x.c); });
+  var n = h("input", { value: v.n, maxLength: 80, placeholder: "Ex : Tee Oversize Noir" });
+  var pr = h("input", { type: "number", min: 0, value: v.p, inputMode: "numeric", placeholder: "12000" });
+  var c = h("input", { value: v.c, list: "cats", maxLength: 30, placeholder: "T-shirts, Pulls, Casquettes…" });
+  var dl = h("datalist", { id: "cats" }, cats.map(function (x) { return h("option", { value: x }); }));
+  var tag = h("input", { value: v.tag, maxLength: 30, placeholder: "Ex : NOUVEAU, EN LIN, ÉDITION LIMITÉE" });
+  var POS = [["Haut", "50% 15%"], ["Haut-centre", "50% 30%"], ["Centre", "50% 50%"], ["Bas", "50% 80%"]];
+  if (!POS.some(function (x) { return x[1] === v.pos; })) POS.push(["Actuel", v.pos]);
+  var pos = h("select", {}, POS.map(function (x) { return h("option", { value: x[1], textContent: x[0], selected: x[1] === v.pos }); }));
+  var act = h("input", { type: "checkbox", checked: !!v.active });
+  var prev = h("img", { alt: "", style: "width:110px;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#e8dcc4;" + (v.img ? "" : "display:none") });
+  if (v.img) prev.src = imgUrl(v.img);
+  var st = h("small", { textContent: v.img ? "Photo actuelle. Choisis-en une autre pour la remplacer." : "Choisis une photo (JPG, PNG ou WebP)." });
+  var file = h("input", { type: "file", accept: "image/*" });
+  file.onchange = async function () {
+    if (!file.files[0]) return; err.textContent = ""; st.textContent = "Envoi de la photo…";
+    try {
+      var d = await shrink(file.files[0], 1400), r = await api("/api/admin/upload", "POST", { data: d });
+      v.img = r.img; prev.src = imgUrl(v.img); prev.style.display = ""; st.textContent = "✓ Photo prête.";
+    } catch (e) { st.textContent = ""; err.textContent = e.message; }
+  };
+  var sz = h("div", { className: "sizes" });
+  function drawSizes() {
+    sz.innerHTML = "";
+    v.sizes.forEach(function (s, i) {
+      var a = h("input", { value: s.size, maxLength: 10, placeholder: "Taille", oninput: function () { s.size = a.value; } });
+      var b = h("input", { type: "number", min: 0, value: s.qty, placeholder: "Stock", oninput: function () { s.qty = b.value; } });
+      sz.append(h("div", { className: "r" }, [a, b, h("button", { className: "btn danger sm", textContent: "✕", title: "Retirer", onclick: function () { v.sizes.splice(i, 1); drawSizes(); } })]));
+    });
+  }
+  function preset(list) { v.sizes = list.map(function (t) { var o = v.sizes.filter(function (s) { return s.size === t; })[0]; return { size: t, qty: o ? o.qty : 10 }; }); drawSizes(); }
+  drawSizes();
+
+  var save = h("button", { className: "btn", textContent: isNew ? "Ajouter le produit" : "Enregistrer" });
+  save.onclick = async function () {
+    err.textContent = ""; save.disabled = true;
+    try {
+      var body = { n: n.value, p: pr.value, c: c.value, tag: tag.value, img: v.img, pos: pos.value, active: act.checked ? 1 : 0, sizes: v.sizes };
+      if (isNew) await api("/api/admin/products", "POST", body); else await api("/api/admin/products/" + p.id, "PUT", body);
+      toast(isNew ? "Produit ajouté" : "Produit enregistré"); dlg.close(); load();
+    } catch (e) { err.textContent = e.message; save.disabled = false; }
+  };
+  dlg.append(h("h3", { textContent: isNew ? "Nouveau produit" : "Modifier le produit", style: "margin-bottom:14px" }),
+    fld("Nom", n), h("div", { className: "row2" }, [fld("Prix (FCFA)", pr), fld("Catégorie", c)]), dl,
+    fld("Étiquette sur la photo (facultatif)", tag),
+    h("div", { className: "fld" }, [h("span", { textContent: "Photo" }), h("div", { style: "display:flex;gap:14px;align-items:center" }, [prev, h("div", { style: "display:grid;gap:6px;flex:1" }, [file, st])])]),
+    fld("Cadrage de la photo", pos, "Si la tête ou le logo est coupé, change le cadrage."),
+    h("div", { className: "fld" }, [h("span", { textContent: "Tailles et stock" }), sz,
+      h("div", { className: "acts" }, [h("button", { className: "btn ghost sm", textContent: "+ Taille", onclick: function () { v.sizes.push({ size: "", qty: 10 }); drawSizes(); } }),
+        h("button", { className: "btn ghost sm", textContent: "S · M · L · XL", onclick: function () { preset(["S", "M", "L", "XL"]); } }),
+        h("button", { className: "btn ghost sm", textContent: "Taille unique", onclick: function () { preset(["Unique"]); } })])]),
+    h("label", { className: "sw" }, [act, h("b", { textContent: "Visible sur le site" })]), err,
+    h("div", { className: "acts", style: "justify-content:flex-end" }, [h("button", { className: "btn ghost", textContent: "Annuler", onclick: function () { dlg.close(); } }), save]));
+  dlg.addEventListener("close", function () { dlg.remove(); });
+  document.body.append(dlg); dlg.showModal();
+}
+
+/* ================= Réglages ================= */
+function vSettings(m) {
+  var s = D.settings, I = D.info, F = {};
+  function txt(k, label, o) {
+    o = o || {};
+    var i = h(o.area ? "textarea" : "input", { value: s[k] || "", placeholder: o.ph || "", type: o.type || "text", rows: 3, inputMode: o.im || "" });
+    F[k] = function () { return i.value; };
+    return fld(label, i, o.hint);
+  }
+  function tg(k, label) {
+    var i = h("input", { type: "checkbox", checked: s[k] === "1" });
+    F[k] = function () { return i.checked; };
+    return h("label", { className: "sw" }, [i, h("b", { textContent: label })]);
+  }
+  var pay = h("div", { className: "card" }, [h("h2", { textContent: "Modes de paiement" }), h("small", { textContent: "Coche ceux que tes clients peuvent utiliser. Au moins un doit rester actif." }),
+    h("div", { style: "height:10px" }),
+    h("div", { className: "method" }, [tg("pay_wave", "Wave (le client t'envoie l'argent)"), txt("wave_number", "Ton numéro Wave", { ph: "77 000 00 00", im: "tel", hint: "Le client voit ce numéro après sa commande. Tu confirmes ensuite le paiement dans « Commandes »." })]),
+    h("div", { className: "method" }, [tg("pay_om", "Orange Money (le client t'envoie l'argent)"), txt("om_number", "Ton numéro Orange Money", { ph: "77 000 00 00", im: "tel" })]),
+    h("div", { className: "method" }, [tg("pay_cod", "Paiement à la livraison (Dakar uniquement)")]),
+    h("div", { className: "method" }, [tg("pay_online", "Paiement en ligne automatique (PayDunya : Wave, Orange Money, carte)"),
+      h("div", { className: "note " + (I.keys ? "ok-note" : ""), style: "margin-top:8px", textContent: I.keys ? "Clés PayDunya détectées · mode " + (I.mode === "live" ? "LIVE (vrais paiements)" : "TEST (sandbox, aucun vrai argent)") + "." : "Clés PayDunya absentes : ajoute-les dans le fichier .env (voir README) pour pouvoir activer ce mode." })]),
+    txt("pay_note", "Message affiché au client après sa commande (facultatif)", { area: 1, ph: "Ex : Envoie la capture du transfert sur WhatsApp pour accélérer la validation.", hint: "S'affiche sur la page « Merci » pour Wave / Orange Money." }),
+    txt("pay_hold_hours", "Annuler automatiquement un paiement Wave / Orange Money non reçu après (heures)", { type: "number", im: "numeric", hint: "Le stock est remis en vente. Mets 0 pour ne jamais annuler automatiquement." })]);
+  var liv = h("div", { className: "card" }, [h("h2", { textContent: "Livraison" }), h("div", { style: "height:10px" }),
+    h("div", { className: "row2" }, [txt("ship_dakar", "Frais Dakar et banlieue (FCFA)", { type: "number", im: "numeric" }), txt("ship_regions", "Frais autres régions (FCFA)", { type: "number", im: "numeric" })]),
+    txt("free_from", "Livraison offerte à partir de (FCFA)", { type: "number", im: "numeric", hint: "Mets 0 pour ne jamais offrir la livraison." })]);
+  var shop = h("div", { className: "card" }, [h("h2", { textContent: "Boutique & collection" }), h("div", { style: "height:10px" }),
+    txt("collection_name", "Nom de la collection (affiché en haut du site)", { ph: "Collection 01" }),
+    txt("collection_text", "Texte sous « La collection »", { area: 1 }),
+    txt("whatsapp", "Ton numéro WhatsApp (format international, sans +)", { ph: "221771234567", im: "tel", hint: "Utilisé par les boutons WhatsApp du site." }),
+    txt("drop_date", "Date du prochain drop", { type: "datetime-local", hint: "Laisse vide si aucun drop n'est prévu : le compte à rebours est remplacé par « Très bientôt »." })]);
+  var save = h("button", { className: "btn", textContent: "Enregistrer les réglages" });
+  save.onclick = async function () {
+    var b = {}; Object.keys(F).forEach(function (k) { b[k] = F[k](); });
+    save.disabled = true;
+    try { await api("/api/admin/settings", "PUT", b); toast("Réglages enregistrés"); await load(); } catch (e) { toast(e.message, 1); save.disabled = false; }
+  };
+  m.append(pay, liv, shop, h("div", { className: "sticky-save" }, [save]));
+  var d = $("#main input[type=datetime-local]"); if (d && s.drop_date) d.value = s.drop_date.slice(0, 16);
+}
+
+/* ================= Démarrage ================= */
+load().catch(function (e) { $("#main").textContent = "Erreur : " + e.message; });
+setInterval(function () {
+  var a = document.activeElement && document.activeElement.tagName;
+  if (document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(a || "") || tab === "settings" || tab === "products") return;
+  load().catch(function () {});
+}, 45000);
 </script>
 </body>
 </html>

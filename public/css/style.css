@@ -1,7 +1,6 @@
-/* SONDEEEL — feuille de style */
-:root{--bg:#070706;--fg:#efe7d6;--mut:#8a8374;--line:rgba(239,231,214,.12);--fire:#ff8a2b;--mx:50%;--my:40%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070706}}
-:root[data-theme="dark"]{--bg:#070706}
+/* SONDEEEL — feuille de style
+   Couleurs : change-les ici (bloc :root en haut) et dans le bloc « THEME » tout en bas. */
+:root{--bg:#f2e9d8;--surface:#faf5ea;--surface2:#e8dcc4;--fg:#3a0e17;--mut:#7a5b55;--line:rgba(107,22,38,.16);--bd:#6b1626;--fire:#7a1e2e;color-scheme:light;--mx:50%;--my:40%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
@@ -234,66 +233,59 @@ section,.drop,footer{padding-left:max(28px,env(safe-area-inset-left,0px));paddin
 @media(max-width:600px){.big{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}}
 @media(max-height:520px) and (orientation:landscape){.big{bottom:calc(env(safe-area-inset-bottom,0px) + 98px)}}
 
-/* ===== Coloris, galerie photo, détails ===== */
-.ph[data-multi] img{cursor:pointer}
-.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:2}
-.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(239,231,214,.5);cursor:pointer}
-.dots button.on{background:var(--fire)}
-.sw{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.sw button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(239,231,214,.4);padding:0;cursor:pointer;transition:.2s}
-.sw button.on{outline:2px solid var(--fire);outline-offset:2px}
-.sw button.out{opacity:.35}
-.cn{margin:0;font-size:12px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
-.dsc{margin:-6px 0 0;font-size:13px;color:var(--mut)}
-@media(pointer:coarse){.sw button{width:32px;height:32px}.dots button{width:10px;height:10px}}
-.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:4/5}
-.detail .mosaic img{width:100%;height:100%;aspect-ratio:auto;border-radius:18px;object-fit:cover}
-.detail .mosaic img:first-child{grid-row:1/3}
 
 /* =====================================================================
-   v8 : accueil plus aéré, indication « Faites défiler », numéros, photo de détail
+   THEME — beige crème & rouge bordeaux
+   Crème #f2e9d8 · bordeaux profond #4a0f1b · bordeaux #6b1626 / #7a1e2e
    ===================================================================== */
-/* Titre SONDEEEL : plus petit et posé plus bas par rapport à la bougie (qui remonte un peu) */
-.big{font-size:clamp(44px,11.5vw,180px)}
-@media(min-width:601px){.big{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}.candle{height:46vh;margin-top:-11vh}}
-@media(max-width:600px){.big{font-size:13vw;bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}}
-@media(min-width:861px) and (max-height:800px){.candle{height:41vh;margin-top:-12vh}}
-@media(max-height:520px) and (orientation:landscape){.hero{padding:44px 0 150px}.candle{height:40vh;margin-top:0}.big{font-size:6vw;bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}}
+body:after{opacity:.05;mix-blend-mode:multiply}
 
-/* Indication de défilement : pastille verticale sur le bord droit, bien visible */
-.cue{position:absolute;right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));top:62%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 9px;border:1px solid rgba(239,231,214,.3);border-radius:99px;background:rgba(239,231,214,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--fg);transition:.3s}
-.cue span{writing-mode:vertical-rl;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
-.cue i{position:relative;display:block;width:1px;height:46px;background:rgba(239,231,214,.3);overflow:hidden}
-.cue i:after{content:"";position:absolute;left:-1px;top:-14px;width:3px;height:14px;border-radius:2px;background:var(--fire);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(64px);opacity:0}}
-.cue:hover{border-color:var(--fire)}
-@media(min-width:861px){.cue{right:32px;top:68%}}
-@media(max-width:600px){.cue{top:56%;padding:13px 8px;gap:10px}.cue span{font-size:10px}.cue i{height:34px}}
+/* En-tête bordeaux : la bougie crème ressort, le reste du site est crème */
+.hero{--fg:#f2e9d8;--mut:rgba(242,233,216,.64);--line:rgba(242,233,216,.18);color:var(--fg);
+  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,150,80,.2),transparent 60%),#4a0f1b}
+.candle{filter:drop-shadow(0 0 50px rgba(255,150,80,.3))}
+.logo{position:absolute;color:#f2e9d8;mix-blend-mode:normal}
+.marq{background:#6b1626;color:#f2e9d8;border-color:transparent}
+.marq i{color:#e3b9a0}
 
-/* Contact : deux numéros */
-.nums{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:28px}
-.num{display:grid;gap:5px;min-width:270px;padding:20px 28px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:center;transition:.3s}
-.num small{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)}
-.num b{font:400 26px 'Instrument Serif',Georgia,serif;letter-spacing:.04em}
-.num span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fire)}
-.num:first-child{border-color:rgba(255,138,43,.5)}
-.num:hover{border-color:var(--fire);transform:translateY(-3px)}
-@media(max-width:600px){.num{width:100%;min-width:0}}
+/* Barre du bas */
+#dock{background:rgba(250,245,234,.82);border-color:rgba(107,22,38,.2);box-shadow:0 10px 36px rgba(58,14,23,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.it:hover{color:var(--fg)}.it.on{color:var(--bd)}
+.it em{color:#fff}
 
-/* Le détail : photo portée à gauche (3 lignes) + les 3 détails à droite */
-.mosaic{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
-.detail .mosaic img{min-height:0;min-width:0}
-.detail .mosaic img:first-child{grid-row:1/4}
+/* Cartes produits */
+.card{background:var(--surface)}
+.card:before{background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(122,30,46,.1),transparent 60%)}
+.card:hover{border-color:rgba(122,30,46,.45);box-shadow:0 14px 36px rgba(58,14,23,.12)}
+.ph,.ph{background:var(--surface2)}
+.ph b{color:rgba(107,22,38,.06)}
+.ph small{background:rgba(250,245,234,.86);color:var(--bd);border-color:rgba(107,22,38,.2)}
+.chips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.add{background:var(--bd);color:#f2e9d8}
+.add:hover{background:var(--fg);color:#f2e9d8}
+.add:disabled:hover{background:var(--bd)}
+.filters button.on,.filters button:hover{border-color:var(--bd);color:var(--bd)}
+.hrt.on{color:var(--fire)}
 
-/* =====================================================================
-   v9 : photos d'ambiance en arrière-plan (très discrètes, fondues dans le noir)
-   Pour en changer : remplace les images bg-histoire / bg-drop / bg-contact dans images/
-   Pour tout retirer : supprime ce bloc.
-   ===================================================================== */
-.story,#contact{position:relative;isolation:isolate}
-.story:before,#contact:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--photo) center/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);pointer-events:none}
-.story{--photo:url(../images/bg-histoire.jpg)}
-#contact{--photo:url(../images/bg-contact.jpg)}
-.drop{background:radial-gradient(500px circle at 50% 120%,rgba(255,138,43,.22),transparent 70%),linear-gradient(rgba(7,7,6,.5),rgba(7,7,6,.74)),url(../images/bg-drop.jpg) center/cover no-repeat}
-#contact:before{opacity:.34}
-.story:before{opacity:.5}
+/* Boutons, drop, pied de page */
+.btn:hover{background:var(--fg);color:var(--bg)}
+.drop{background:radial-gradient(500px circle at 50% 120%,rgba(122,30,46,.18),transparent 70%),var(--surface)}
+footer{background:#4a0f1b;color:rgba(242,233,216,.72);border-top:0}
+
+/* Panier / commande */
+#veil{background:rgba(58,14,23,.5)}
+#dr{background:rgba(247,240,226,.94);box-shadow:-20px 0 60px rgba(58,14,23,.25)}
+#co input[type=text],#co input[type=tel],#co select{background:rgba(107,22,38,.05)}
+#co select option{background:var(--surface);color:var(--fg)}
+.pay input{accent-color:#7a1e2e}
+.pay label:has(input:checked){background:rgba(107,22,38,.06)}
+#go{background:var(--bd);color:#f2e9d8;border-color:var(--bd)}
+#go:hover{background:var(--fg);color:#f2e9d8}
+#msg{color:var(--fire)}
+
+@media(hover:none){
+  .btn:hover{background:none;color:var(--fg)}
+  .add:hover{background:var(--bd);color:#f2e9d8}
+  #go:hover{background:var(--bd)}
+  .it:hover{color:var(--mut)}.it.on:hover{color:var(--bd)}
+}
