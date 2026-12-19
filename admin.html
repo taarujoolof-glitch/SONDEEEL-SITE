@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f0e4ce">
 <title>Admin — SONDEEEL</title>
 <style>
-:root{--bg:#f2e9d8;--card:#faf5ea;--fg:#3a0e17;--mut:#7a5b55;--line:rgba(107,22,38,.18);--bd:#6b1626;--bd2:#8a2236;--ok:#2f6b3c;--warn:#b4691f;--bad:#a12626;color-scheme:light}
+:root{--bg:#f0e4ce;--card:#f6eddb;--fg:#6b1626;--mut:#864450;--line:rgba(107,22,38,.2);--bd:#6b1626;--bd2:#8a2236;--ok:#2f6b3c;--warn:#b4691f;--bad:#a12626;color-scheme:only light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:0 16px 80px;max-width:1000px;margin-inline:auto}
 header{padding:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -268,7 +270,7 @@ function shrink(file, max) {
     img.onload = function () {
       var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      var x = c.getContext("2d"); x.fillStyle = "#f2e9d8"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      var x = c.getContext("2d"); x.fillStyle = "#f0e4ce"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .86));
     };
     img.onerror = function () { ko(new Error("Impossible de lire cette image.")); };
@@ -379,7 +381,20 @@ function vSettings(m) {
 }
 
 /* ================= Démarrage ================= */
-load().catch(function (e) { $("#main").textContent = "Erreur : " + e.message; });
+load().catch(function (e) {
+  var m = $("#main"); m.innerHTML = "";
+  m.append(h("div", { className: "card" }, [
+    h("h3", { textContent: "L'admin ne trouve pas le serveur de la boutique" }),
+    h("p", { textContent: "Cette page a besoin du serveur Node de la boutique : Live Server (VS Code) ou un simple double-clic ne suffisent pas." }),
+    h("ol", {}, [
+      h("li", { textContent: "Installe Node.js (nodejs.org) si ce n'est pas fait." }),
+      h("li", { textContent: "Dans le dossier du projet, copie .env.example en .env et mets ton mot de passe dans ADMIN_PASSWORD." }),
+      h("li", { textContent: "Ouvre un terminal dans le dossier, tape  npm install  puis  npm start." }),
+      h("li", { textContent: "Ouvre http://localhost:3000/admin (et le site sur http://localhost:3000)." })
+    ]),
+    h("small", { textContent: "Détail technique : " + e.message })
+  ]));
+});
 setInterval(function () {
   var a = document.activeElement && document.activeElement.tagName;
   if (document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(a || "") || tab === "settings" || tab === "products") return;

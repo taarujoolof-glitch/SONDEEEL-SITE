@@ -1,6 +1,6 @@
 /* SONDEEEL — feuille de style
    Couleurs : change-les ici (bloc :root en haut) et dans le bloc « THEME » tout en bas. */
-:root{--bg:#f2e9d8;--surface:#faf5ea;--surface2:#e8dcc4;--fg:#3a0e17;--mut:#7a5b55;--line:rgba(107,22,38,.16);--bd:#6b1626;--fire:#7a1e2e;color-scheme:light;--mx:50%;--my:40%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f0e4ce;--surface:#f6eddb;--surface2:#e6d7bb;--fg:#6b1626;--mut:#864450;--line:rgba(107,22,38,.2);--bd:#6b1626;--fire:#8a2236;color-scheme:only light;--mx:50%;--my:40%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
@@ -235,57 +235,43 @@ section,.drop,footer{padding-left:max(28px,env(safe-area-inset-left,0px));paddin
 
 
 /* =====================================================================
-   THEME — beige crème & rouge bordeaux
-   Crème #f2e9d8 · bordeaux profond #4a0f1b · bordeaux #6b1626 / #7a1e2e
+   THEME — beige du pull (#f0e4ce) partout, bordeaux (#6b1626) pour les écritures et les accents
    ===================================================================== */
 body:after{opacity:.05;mix-blend-mode:multiply}
-
-/* En-tête bordeaux : la bougie crème ressort, le reste du site est crème */
-.hero{--fg:#f2e9d8;--mut:rgba(242,233,216,.64);--line:rgba(242,233,216,.18);color:var(--fg);
-  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,150,80,.2),transparent 60%),#4a0f1b}
-.candle{filter:drop-shadow(0 0 50px rgba(255,150,80,.3))}
-.logo{position:absolute;color:#f2e9d8;mix-blend-mode:normal}
-.marq{background:#6b1626;color:#f2e9d8;border-color:transparent}
-.marq i{color:#e3b9a0}
+.hero{background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,160,90,.22),transparent 60%)}
+.candle{filter:drop-shadow(0 0 46px rgba(255,150,80,.35))}
+.logo{position:absolute;color:var(--fg);mix-blend-mode:normal}
 
 /* Barre du bas */
-#dock{background:rgba(250,245,234,.82);border-color:rgba(107,22,38,.2);box-shadow:0 10px 36px rgba(58,14,23,.28),inset 0 1px 0 rgba(255,255,255,.6)}
-.it:hover{color:var(--fg)}.it.on{color:var(--bd)}
-.it em{color:#fff}
+#dock{background:rgba(246,237,219,.85);border-color:rgba(107,22,38,.22);box-shadow:0 10px 34px rgba(107,22,38,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+.it em{color:var(--bg)}
 
 /* Cartes produits */
 .card{background:var(--surface)}
-.card:before{background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(122,30,46,.1),transparent 60%)}
-.card:hover{border-color:rgba(122,30,46,.45);box-shadow:0 14px 36px rgba(58,14,23,.12)}
-.ph,.ph{background:var(--surface2)}
+.card:before{background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(138,34,54,.1),transparent 60%)}
+.card:hover{border-color:rgba(107,22,38,.5);box-shadow:0 14px 34px rgba(107,22,38,.14)}
+.ph{background:var(--surface2)}
 .ph b{color:rgba(107,22,38,.06)}
-.ph small{background:rgba(250,245,234,.86);color:var(--bd);border-color:rgba(107,22,38,.2)}
-.chips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.add{background:var(--bd);color:#f2e9d8}
-.add:hover{background:var(--fg);color:#f2e9d8}
-.add:disabled:hover{background:var(--bd)}
-.filters button.on,.filters button:hover{border-color:var(--bd);color:var(--bd)}
-.hrt.on{color:var(--fire)}
+.ph small{background:rgba(246,237,219,.88);color:var(--fg);border-color:rgba(107,22,38,.25)}
+.chips button.on{background:var(--fg);color:var(--bg)}
+.add{background:var(--fg);color:var(--bg)}
+.add:hover{background:var(--fire);color:var(--bg)}
 
-/* Boutons, drop, pied de page */
+/* Boutons, drop */
 .btn:hover{background:var(--fg);color:var(--bg)}
-.drop{background:radial-gradient(500px circle at 50% 120%,rgba(122,30,46,.18),transparent 70%),var(--surface)}
-footer{background:#4a0f1b;color:rgba(242,233,216,.72);border-top:0}
+.drop{background:radial-gradient(500px circle at 50% 120%,rgba(107,22,38,.14),transparent 70%),var(--surface)}
 
 /* Panier / commande */
-#veil{background:rgba(58,14,23,.5)}
-#dr{background:rgba(247,240,226,.94);box-shadow:-20px 0 60px rgba(58,14,23,.25)}
+#veil{background:rgba(74,15,27,.45)}
+#dr{background:rgba(246,237,219,.95);box-shadow:-20px 0 60px rgba(74,15,27,.25)}
 #co input[type=text],#co input[type=tel],#co select{background:rgba(107,22,38,.05)}
 #co select option{background:var(--surface);color:var(--fg)}
-.pay input{accent-color:#7a1e2e}
-.pay label:has(input:checked){background:rgba(107,22,38,.06)}
-#go{background:var(--bd);color:#f2e9d8;border-color:var(--bd)}
-#go:hover{background:var(--fg);color:#f2e9d8}
-#msg{color:var(--fire)}
+.pay input{accent-color:var(--fg)}
+.pay label:has(input:checked){border-color:var(--fg);background:rgba(107,22,38,.06)}
+#go{background:var(--fg);color:var(--bg)}
+#go:hover{background:var(--fire)}
 
 @media(hover:none){
-  .btn:hover{background:none;color:var(--fg)}
-  .add:hover{background:var(--bd);color:#f2e9d8}
-  #go:hover{background:var(--bd)}
-  .it:hover{color:var(--mut)}.it.on:hover{color:var(--bd)}
+  .add:hover{background:var(--fg);color:var(--bg)}
+  #go:hover{background:var(--fg)}
 }
